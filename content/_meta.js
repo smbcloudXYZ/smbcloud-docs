@@ -7,6 +7,7 @@ export default {
   deploy: 'Deploy',
   auth: 'Auth',
   mail: 'Mail',
+  crm: 'CRM',
   gresiq: 'GresIQ',
   _developer: {
     type: 'separator',

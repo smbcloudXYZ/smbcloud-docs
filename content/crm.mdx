@@ -1,0 +1,60 @@
+# CRM
+
+smbCloud CRM follows up on the people who signed up for your product. It is for
+B2B products that use [Auth](/auth).
+
+It isn't open for sign-up yet, so you can't create a CRM today. This page
+describes how it works once it opens, at USD 49 a month per team with a 14-day
+trial the first time.
+
+## Before you start
+
+- A project whose Auth app has confirmed users.
+- A domain set up in [Mail](/mail) in the same team, to send from.
+- The owner or admin role in that team.
+
+## Create a CRM
+
+1. Sign in at [crm.smbcloud.xyz](https://crm.smbcloud.xyz) with your smbCloud
+   account.
+2. Choose the project, name the CRM and confirm that you may contact your own
+   users.
+3. Sync the leads.
+
+A project has one CRM. Who can use it follows the team: owners and admins work
+leads, members read.
+
+## Who becomes a lead
+
+A user of your Auth app with a confirmed address and the `member` role. People
+on your own team are left out. A lead is marked verified when there is a sign
+of a real person, such as a registered app, SDK use, a social sign-in or a
+return on a later day.
+
+## Connect an agent
+
+Settings shows the agent address for your CRM:
+
+```
+https://api.smbcloud.xyz/v1/crm_apps/<crm id>/mcp
+```
+
+Add it to your agent as a custom connector (MCP server) and sign in when it
+asks. The connection works that one CRM. The agent can sync and read leads,
+add notes and save a draft. It only sees masked addresses, and it cannot
+approve or send.
+
+## Send
+
+Set the sender and a postal address in Settings, then turn sending on. An owner
+or admin approves each draft before it is sent. A lead gets one first email and
+one follow-up, and someone who says no is not emailed again.
+
+## Your own domain
+
+Add a name under a domain your team has verified, in Settings, and create the
+DNS record shown there. On that address the site shows only your CRM.
+
+## If the plan lapses
+
+The CRM becomes read only. Nothing is deleted, and replies are still recorded.
